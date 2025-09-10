@@ -1,6 +1,7 @@
 import os
 import requests
 from zipfile import ZipFile
+import pandas as pd
 
 
 class ETL_extract():
@@ -38,3 +39,38 @@ class ETL_extract():
         print(f"CSV ready at {csv_path}")
 
         return csv_path
+
+class ETL_transform():
+    """
+    Handles the transform step of the ETL pipeline.
+    It loads the dataset, cleans it, scales columns if needed,
+    and saves the result as a CSV file.
+    """
+    @staticmethod
+    # Load CSV file into a dataframe
+    def load_dataset(dataset_path):
+        df = pd.read_csv(dataset_path)
+        return df
+
+    @staticmethod
+    # Remove duplicate rows and clean data if needed
+    def clean_data(df):
+        df.drop_duplicates(inplace=True)
+        df.drop(columns=['Notes'], inplace=True)
+
+        # Check the data
+        print(df.info())
+        print(df.isnull().sum())
+        print(df.head())
+
+        return df
+
+    @staticmethod
+    # Normalize the data
+    def scale_data(df):
+        return df
+
+    @staticmethod
+    # Save the transformed dataframe to a csv file
+    def save_df(df, path='./data/mental-health-cleaned.csv'):
+        df.to_csv(path, index=False)
